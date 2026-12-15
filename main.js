@@ -22,9 +22,17 @@ const LOGO_COLORS = ['#8fd3e8', '#f08a9c', '#9be3b4', '#ff8a5c', '#f3ecd8','#e8c
 /* tx, ty = seconds for one wall-to-wall trip. Chosen so that no near-corner shows in the last 5 minutes before the corner hit.
    The speeds are about 79 and 80 px/s (history-of-memes: about 83 and 86). */
 const LAYOUTS = {
-    landscape: { w: 1920, h: 1080, logoW: 420, tx: 18.921, ty: 11.212 },
-    portrait: { w: 1080, h: 1920, logoW: 420, tx: 8.239, ty: 21.776 },
+    landscape: { logoW: 420, tx: 18.921, ty: 11.212 },
+    portrait: { logoW: 420, tx: 8.239, ty: 21.776 },
 };
+/* The short side of the stage is always STAGE_SHORT. The long side follows the window shape, so the stage has no empty bars
+   and the logo hits the real corner of the window. The corner timing does not depend on the stage size. */
+const STAGE_SHORT = 1080;
+function stageSize(aspect) {
+    return aspect < 1
+        ? { ...LAYOUTS.portrait, w: STAGE_SHORT, h: Math.round(STAGE_SHORT / aspect) }
+        : { ...LAYOUTS.landscape, w: Math.round(STAGE_SHORT * aspect), h: STAGE_SHORT };
+}
 
 const mod = (a, n) => ((a % n) + n) % n;
 /* Triangle wave: 0 to 1 and back, one full period per TRI_PERIOD */
@@ -103,7 +111,7 @@ const nums = Object.fromEntries([...document.querySelectorAll('.num')].map(n => 
 const canvases = { stars: $('.stars-canvas'), logo: $('.logo-canvas'), confetti: $('.confetti-canvas') };
 const ctx = Object.fromEntries(Object.entries(canvases).map(([k, c]) => [k, c.getContext('2d')]));
 
-let L = LAYOUTS.landscape;
+let L;
 let mode = MODE_DEMO;
 let t0Ms = 0;
 let celebrated = false;
@@ -161,7 +169,7 @@ function drawStars() {
 /* Portrait windows get a tall stage. Drawing code works in stage pixels. */
 function layout() {
     const portrait = innerHeight > innerWidth;
-    L = portrait ? LAYOUTS.portrait : LAYOUTS.landscape;
+    L = stageSize(innerWidth / innerHeight);
     document.documentElement.classList.toggle('portrait', portrait);
     const fit = Math.min(innerWidth / L.w, innerHeight / L.h);
     stage.style.width = `${L.w}px`;
