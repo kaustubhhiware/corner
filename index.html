@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner: new year countdown</title>
+<meta name="description" content="Watch the DVD logo hit the corner at midnight and start the new year.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./images/dvd-logo.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas class="layer stars-canvas"></canvas>
+  <canvas class="layer logo-canvas"></canvas>
+  <canvas class="layer confetti-canvas"></canvas>
+</div>
+
+<header class="hud">
+  <div class="modes" role="group" aria-label="Mode">
+    <button class="mode" type="button" data-mode="demo" aria-pressed="true">Demo</button>
+    <button class="mode" type="button" data-mode="real" aria-pressed="false">Real time</button>
+  </div>
+  <div class="hud-label"></div>
+  <div class="timer">
+    <div class="cell"><span class="num" data-unit="d">00</span><span class="unit">days</span></div>
+    <span class="sep">:</span>
+    <div class="cell"><span class="num" data-unit="h">00</span><span class="unit">hours</span></div>
+    <span class="sep">:</span>
+    <div class="cell"><span class="num" data-unit="m">00</span><span class="unit">min</span></div>
+    <span class="sep">:</span>
+    <div class="cell"><span class="num" data-unit="s">00</span><span class="unit">sec</span></div>
+  </div>
+  <div class="year"></div>
+</header>
+
+<div class="hny">Happy New Year!</div>
+<a class="site-link" href="https://kaustubhhiware.in/">Built by a silly goose <span aria-hidden="true">&#8599;</span></a>
+<script src="./main.js"></script>
+</body>
+</html>
